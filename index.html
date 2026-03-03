@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Vishala's Dental Clinic | Best Dentist in Tandur</title>
+    <meta name="description" content="Advanced Dental Care in Tandur. Specializing in Implants, Invisible Aligners, and Smile Designing.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dentist-teal: #0d9488;
+            --dentist-aqua: #f0fdfa;
+        }
+        body { font-family: 'Outfit', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        .playfair { font-family: 'Playfair Display', serif; }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Gradient Animation Background */
+        .animated-bg {
+            background: linear-gradient(-45deg, #f0fdfa, #e0f2fe, #f0fdf4, #ffffff);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Animation */
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-link-hover {
+            position: relative;
+        }
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px; bottom: -4px; left: 0;
+            background-color: var(--dentist-teal);
+            transition: width 0.3s ease;
+        }
+        .nav-link-hover:hover::after { width: 100%; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0d9488; border-radius: 10px; }
+    </style>
+</head>
+<body class="animated-bg text-slate-800" x-data="{ 
+    showWelcome: true, 
+    showAppt: false, 
+    mobileMenu: false,
+    scrolled: false,
+    success: false,
+    name: '',
+    phone: '',
+    service: 'Dental Implants',
+    date: '',
+    msg: '',
+    sendBooking(type) {
+        let text = `Hello Dr. Vishala's Clinic, I would like to book an appointment.%0aName: ${this.name}%0aPhone: ${this.phone}%0aService: ${this.service}%0aDate: ${this.date}%0aNote: ${this.msg}`;
+        if(type === 'wa') window.open(`https://wa.me/918074545020?text=${text}`, '_blank');
+        if(type === 'sms') window.location.href = `sms:+918074545020?body=${text.replace(/%0a/g, ' ')}`;
+        this.success = true;
+    }
+}" @scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <div x-show="showWelcome" x-transition.opacity class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-2xl animate__animated animate__zoomIn">
+            <div class="w-20 h-20 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl">
+                <i class="fas fa-tooth"></i>
+            </div>
+            <h2 class="text-3xl font-bold mb-4 text-slate-900">Welcome to Dr. Vishala's Dental Clinic</h2>
+            <p class="text-slate-600 mb-8">Your Smile, Our Priority! Experience world-class dental care in the heart of Tandur.</p>
+            <div class="flex flex-col gap-3">
+                <button @click="showWelcome = false; showAppt = true" class="bg-teal-600 text-white py-4 rounded-xl font-bold hover:bg-teal-700 transition shadow-lg">Book Appointment</button>
+                <a href="tel:08074545020" class="border-2 border-teal-600 text-teal-600 py-4 rounded-xl font-bold hover:bg-teal-50 transition">Call Now</a>
+                <button @click="showWelcome = false" class="text-slate-400 text-sm mt-2">Enter Site</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-4">
+        <a href="https://wa.me/918074545020" class="bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition floating"><i class="fab fa-whatsapp text-2xl"></i></a>
+        <a href="tel:08074545020" class="bg-teal-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition"><i class="fas fa-phone text-2xl"></i></a>
+    </div>
+
+    <nav :class="scrolled ? 'glass py-2' : 'bg-transparent py-6'" class="fixed w-full z-40 transition-all duration-300 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <span class="text-2xl font-bold text-teal-800 tracking-tight">DR. VISHALA'S <span class="text-teal-500 font-light underline decoration-teal-200">DENTAL</span></span>
+            </a>
+            
+            <ul class="hidden lg:flex space-x-8 font-medium text-slate-700">
+                <li><a href="#home" class="nav-link-hover">Home</a></li>
+                <li><a href="#about" class="nav-link-hover">About</a></li>
+                <li><a href="#services" class="nav-link-hover">Services</a></li>
+                <li><a href="#reviews" class="nav-link-hover">Reviews</a></li>
+                <li><a href="#contact" class="nav-link-hover">Location</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <button @click="showAppt = true" class="hidden md:block bg-teal-600 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-teal-700 transition shadow-md">Book Appointment</button>
+                <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-2xl text-teal-800"><i class="fas" :class="mobileMenu ? 'fa-times' : 'fa-bars'"></i></button>
+            </div>
+        </div>
+
+        <div x-show="mobileMenu" x-transition:enter="animate__animated animate__fadeInDown" class="lg:hidden absolute top-full left-0 w-full bg-white border-t p-6 shadow-xl flex flex-col gap-4">
+            <a href="#home" @click="mobileMenu = false" class="hover:text-teal-600 font-semibold">Home</a>
+            <a href="#about" @click="mobileMenu = false" class="hover:text-teal-600 font-semibold">About</a>
+            <a href="#services" @click="mobileMenu = false" class="hover:text-teal-600 font-semibold">Services</a>
+            <a href="#reviews" @click="mobileMenu = false" class="hover:text-teal-600 font-semibold">Reviews</a>
+            <a href="#contact" @click="mobileMenu = false" class="hover:text-teal-600 font-semibold">Location</a>
+            <button @click="showAppt = true; mobileMenu = false" class="bg-teal-600 text-white p-3 rounded-xl font-bold">Book Appointment</button>
+        </div>
+    </nav>
+
+    <section id="home" class="relative min-h-screen flex items-center pt-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="animate__animated animate__fadeInUp">
+                <span class="inline-block px-4 py-1.5 bg-teal-100 text-teal-700 rounded-full text-sm font-bold mb-6 tracking-wide uppercase">Tandur's #1 Rated Dental Clinic</span>
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-900 leading-[1.1] mb-6 playfair">Advanced Dental Care with a <span class="text-teal-600 italic">Gentle Touch.</span></h1>
+                <p class="text-lg text-slate-600 mb-10 max-w-lg">Best Dental Clinic in Tandur for Implants, Invisible Aligners, and Smile Designing. Modern technology meets personalized care.</p>
+                <div class="flex flex-wrap gap-4">
+                    <button @click="showAppt = true" class="bg-teal-600 text-white px-10 py-4 rounded-2xl font-bold shadow-xl hover:bg-teal-700 transition transform hover:scale-105">Start Your Journey</button>
+                    <a href="tel:08074545020" class="bg-white text-teal-800 px-10 py-4 rounded-2xl font-bold shadow-md hover:bg-slate-50 transition border border-teal-100 flex items-center gap-3">
+                        <i class="fas fa-phone-alt animate-pulse"></i> 08074545020
+                    </a>
+                </div>
+            </div>
+            <div class="relative animate__animated animate__zoomIn">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-teal-200/50 rounded-full blur-3xl"></div>
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Modern Dental Office" class="rounded-[2.5rem] shadow-2xl border-[12px] border-white relative z-10">
+                <div class="absolute -bottom-6 -right-6 glass p-6 rounded-3xl z-20 shadow-xl border border-teal-100">
+                    <p class="text-teal-600 font-bold text-2xl">99%</p>
+                    <p class="text-slate-500 text-xs uppercase font-bold tracking-widest">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative order-2 lg:order-1">
+                    <div class="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white">
+                        <img src="https://www.orthosquare.com/assets/images/city-page-img/dental-clinic-bangalore-1.jpg" alt="Dr. Vishala" class="w-full h-[600px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-8 -left-8 bg-teal-600 text-white p-8 rounded-3xl z-20 shadow-xl hidden md:block">
+                        <p class="text-3xl font-bold">12+</p>
+                        <p class="text-sm opacity-80 uppercase tracking-widest">Years Experience</p>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 playfair text-slate-900">Meet Dr. Vishala <br><span class="text-teal-600 text-2xl">BDS, MDS (Cosmetic Dentistry)</span></h2>
+                    <p class="text-lg text-slate-600 mb-6">With over a decade of clinical excellence, Dr. Vishala has pioneered advanced dental treatments in Tandur. Her philosophy centers on pain-free dentistry and preserving your natural smile using the latest global technologies.</p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center"><i class="fas fa-certificate"></i></div>
+                            <span class="font-bold text-slate-700">Certified Implantologist</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center"><i class="fas fa-award"></i></div>
+                            <span class="font-bold text-slate-700">Best Dentist Award 2023</span>
+                        </div>
+                    </div>
+                    <button @click="showAppt = true" class="bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-slate-800 transition shadow-lg">Learn More About Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 px-6 bg-slate-50/50">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 playfair">Our Premium Services</h2>
+            <p class="text-slate-500">Comprehensive dental care using high-end medical equipment.</p>
+        </div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <template x-for="serviceItem in [
+                { title: 'Dental Implants', icon: 'fa-tooth', img: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=400&q=80', desc: 'Permanent solution for missing teeth.' },
+                { title: 'Invisible Aligners', icon: 'fa-teeth', img: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=400&q=80', desc: 'Straighten teeth discreetly without metal wires.' },
+                { title: 'Root Canal', icon: 'fa-virus-slash', img: 'https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=400&q=80', desc: 'Saving natural teeth with painless precision.' },
+                { title: 'Smile Designing', icon: 'fa-face-smile-beam', img: 'https://i.pinimg.com/736x/39/46/f8/3946f8df9f3b519fe3c087fa1ec43aff.jpg', desc: 'Aesthetic makeover for a perfect smile.' }
+            ]">
+                <div class="glass group rounded-[2rem] overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 cursor-pointer">
+                    <img :src="serviceItem.img" :alt="serviceItem.title" class="w-full h-48 object-cover group-hover:scale-110 transition duration-700">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center mb-4 transition-colors group-hover:bg-teal-600 group-hover:text-white">
+                            <i class="fas" :class="serviceItem.icon"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900" x-text="serviceItem.title"></h3>
+                        <p class="text-sm text-slate-500 mb-4" x-text="serviceItem.desc"></p>
+                        <button @click="showAppt = true; service = serviceItem.title" class="text-teal-600 font-bold text-sm flex items-center gap-2 group-hover:gap-4 transition-all">Book Now <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-24 px-6 bg-teal-900 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-teal-400 font-bold tracking-widest uppercase text-sm">Testimonials</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-2 playfair">Patient Success Stories</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <template x-for="review in [
+                    { name: 'Rahul Sharma', text: 'Amazing experience with my Root Canal. Dr. Vishala is extremely patient and explained everything clearly. Highly recommended!', rating: 5, img: 'https://randomuser.me/api/portraits/men/32.jpg' },
+                    { name: 'Priya Reddy', text: 'I got my invisible aligners here. The results are better than I expected and the clinic is super clean and modern.', rating: 5, img: 'https://randomuser.me/api/portraits/women/44.jpg' },
+                    { name: 'Suresh Kumar', text: 'Best dental clinic in Tandur. Professional staff and very advanced equipment. My dental implant surgery was painless.', rating: 5, img: 'https://randomuser.me/api/portraits/men/85.jpg' }
+                ]">
+                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/20 hover:bg-white/20 transition-all cursor-default">
+                        <div class="flex gap-1 text-yellow-400 mb-6">
+                            <template x-for="i in review.rating">
+                                <i class="fas fa-star"></i>
+                            </template>
+                        </div>
+                        <p class="text-lg italic mb-8 opacity-90" x-text="'&quot;' + review.text + '&quot;'"></p>
+                        <div class="flex items-center gap-4">
+                            <img :src="review.img" class="w-12 h-12 rounded-full border-2 border-teal-400">
+                            <div>
+                                <p class="font-bold" x-text="review.name"></p>
+                                <p class="text-xs text-teal-400 font-bold uppercase tracking-widest">Verified Patient</p>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-[3rem] shadow-2xl relative z-10">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-bold mb-4 playfair text-slate-900">Confirm Booking Request</h2>
+                <p class="text-slate-500">Choose your preferred method to send details.</p>
+            </div>
+            
+            <form class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-slate-700 ml-1 tracking-wide uppercase">Patient Name</label>
+                    <input type="text" x-model="name" required class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-teal-500 outline-none transition" placeholder="Enter Full Name">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-slate-700 ml-1 tracking-wide uppercase">Phone Number</label>
+                    <input type="tel" x-model="phone" required class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-teal-500 outline-none transition" placeholder="08074545020">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-slate-700 ml-1 tracking-wide uppercase">Service Required</label>
+                    <select x-model="service" class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-teal-500 outline-none transition">
+                        <option>Dental Implants</option>
+                        <option>Invisible Aligners</option>
+                        <option>Teeth Cleaning</option>
+                        <option>Root Canal</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-sm font-bold text-slate-700 ml-1 tracking-wide uppercase">Preferred Date</label>
+                    <input type="date" x-model="date" class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-teal-500 outline-none transition">
+                </div>
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-sm font-bold text-slate-700 ml-1 tracking-wide uppercase">Additional Message</label>
+                    <textarea x-model="msg" rows="3" class="w-full px-6 py-4 bg-white/50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-teal-500 outline-none transition" placeholder="Any specific concerns?"></textarea>
+                </div>
+                
+                <button type="button" @click="sendBooking('wa')" class="bg-green-600 text-white py-5 rounded-2xl font-bold text-lg hover:bg-green-700 shadow-xl transition transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-2xl"></i> Book via WhatsApp
+                </button>
+                <button type="button" @click="sendBooking('sms')" class="bg-teal-600 text-white py-5 rounded-2xl font-bold text-lg hover:bg-teal-700 shadow-xl transition transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                    <i class="fas fa-comment-alt"></i> Book via SMS
+                </button>
+            </form>
+        </div>
+
+        <div x-show="success" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <div class="bg-white rounded-3xl p-10 max-w-sm w-full text-center">
+                <i class="fas fa-check-circle text-6xl text-green-500 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-2">Message Prepared!</h3>
+                <p class="text-slate-500 mb-8">Please hit "Send" on your messaging app to finish the booking with our team.</p>
+                <button @click="success = false" class="bg-slate-900 text-white w-full py-4 rounded-xl font-bold">Close</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 bg-slate-900 text-white rounded-t-[4rem]">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-4xl font-bold mb-8 playfair">Contact Details</h2>
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-teal-800 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-teal-400"></i></div>
+                        <div>
+                            <p class="text-teal-400 font-bold uppercase text-xs tracking-widest mb-1">Our Location</p>
+                            <p class="text-lg opacity-80">Tandur - Chincholi Rd, Gumastha Nagar, Tandur, Telangana 501141</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-teal-800 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-teal-400"></i></div>
+                        <div>
+                            <p class="text-teal-400 font-bold uppercase text-xs tracking-widest mb-1">Working Hours</p>
+                            <p class="text-lg opacity-80">Mon - Sat: 10:00 AM - 8:00 PM<br>Sun: By Appointment</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6">
+                        <div class="w-12 h-12 bg-teal-800 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-phone-alt text-teal-400"></i></div>
+                        <div>
+                            <p class="text-teal-400 font-bold uppercase text-xs tracking-widest mb-1">Call for Emergency</p>
+                            <p class="text-2xl font-bold">08074545020</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="h-[400px] rounded-3xl overflow-hidden border-4 border-teal-800/50">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3809.516541604084!2d77.587!3d17.234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDE0JzAyLjQiTiA3N8KwMzUnMTMuMiJF!5e0!3m2!1sen!2sin!4v1690000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <template x-if="showAppt">
+        <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-md">
+            <div class="bg-white rounded-[2rem] p-8 max-w-xl w-full animate__animated animate__bounceIn">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-slate-900">Quick Appointment</h3>
+                    <button @click="showAppt = false" class="text-slate-400 hover:text-red-500"><i class="fas fa-times text-xl"></i></button>
+                </div>
+                <div class="space-y-4">
+                    <input type="text" x-model="name" placeholder="Full Name" class="w-full p-4 border rounded-xl outline-teal-500" required>
+                    <input type="tel" x-model="phone" placeholder="Phone Number" class="w-full p-4 border rounded-xl outline-teal-500" required>
+                    <div class="grid grid-cols-2 gap-4 mt-4">
+                        <button @click="sendBooking('wa'); showAppt = false" class="bg-green-600 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2">
+                           <i class="fab fa-whatsapp text-xl"></i> WhatsApp
+                        </button>
+                        <button @click="sendBooking('sms'); showAppt = false" class="bg-teal-600 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2">
+                           <i class="fas fa-comment-alt"></i> SMS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script>
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__fadeInUp');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass').forEach(card => {
+            card.style.opacity = '0';
+            card.classList.add('animate__animated');
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
